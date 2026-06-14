@@ -1,0 +1,181 @@
+/* الإعدادات الأساسية */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: #2f3542;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+}
+
+#game-wrapper {
+    position: relative;
+    width: 320px;
+    height: 520px; /* لضمان استيعاب الشريط العلوي والكانفاس */
+    margin: 0 auto;
+    background: #1e272e;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+
+/* النوافذ (Panels) */
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 280px;
+    max-height: 90%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    z-index: 10;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* الأزرار العامة */
+.action-btn {
+    width: 100%;
+    padding: 12px;
+    background: #1e90ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: filter 0.2s;
+}
+
+.action-btn:hover {
+    filter: brightness(1.1);
+}
+
+/* أزرار تسجيل الدخول */
+.auth-btn {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    transition: 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.auth-btn:hover { filter: brightness(1.1); }
+.google-btn { background-color: #ea4335; }
+.facebook-btn { background-color: #1877f2; }
+.apple-btn { background-color: #000000; }
+.guest-btn { background-color: #95a5a6; color: #2f3542; }
+
+/* اختيار الشخصيات والمستويات */
+.character-select {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.character-select button {
+    font-size: 25px;
+    padding: 10px;
+    background: #f1f2f6;
+    border: 2px solid #ced6e0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.character-select button:hover, .character-select button:focus {
+    background: #dfe4ea;
+    border-color: #1e90ff;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid #dfe4ea;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* مساحة اللعب (Canvas) */
+#gameCanvas {
+    display: block;
+    width: 100%;
+}
+
+/* عناصر التحكم أثناء اللعب (HUD) */
+#hud {
+    position: absolute;
+    top: 50px; /* أسفل الشريط العلوي */
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+    font-size: 18px;
+    z-index: 5;
+    pointer-events: none; /* لمنع إعاقة اللمس */
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.controls button {
+    flex: 1;
+    padding: 15px;
+    font-size: 20px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.3);
+    color: #fff;
+    margin: 0 5px;
+    cursor: pointer;
+    backdrop-filter: blur(5px); /* تأثير زجاجي جميل */
+}
+
+.controls button:active {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* لوحة الصدارة وعناصر المتجر */
+#leaderboard-list {
+    list-style: none;
+    padding: 0;
+    text-align: right;
+}
+
+#leaderboard-list li {
+    background: #f1f2f6;
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}

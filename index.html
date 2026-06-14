@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="style.css">
+    <title>لعبة الركض اللانهائي - النسخة الشاملة</title>
+</head>
+<body>
+    <div id="game-wrapper">
+        
+        <div id="top-bar" style="display: none; justify-content: space-between; padding: 10px; background: #2f3542; color: white; border-radius: 10px 10px 0 0;">
+            <span>الرصيد: <span id="wallet-display" style="color: #ffd32a; font-weight: bold;">0</span> 🪙</span>
+            <span id="player-display-name">جاري التحميل...</span>
+        </div>
+
+        <div id="login-panel" class="panel">
+            <h2 style="color: #ff4757;">تسجيل الدخول</h2>
+            <p>اختر طريقة الدخول لحفظ تقدمك عالمياً:</p>
+            <button id="btn-google" class="auth-btn google-btn">تسجيل الدخول بحساب Google 🔴</button>
+            <button id="btn-facebook" class="auth-btn facebook-btn">تسجيل الدخول بحساب Facebook 🔵</button>
+            <button id="btn-apple" class="auth-btn apple-btn">تسجيل الدخول بحساب Apple 🍏</button>
+            <hr style="margin: 15px 0; border: 0; border-top: 1px solid #dfe4ea;">
+            <button id="btn-guest" class="auth-btn guest-btn">الدخول كزائر (حفظ محلي فقط) 👤</button>
+            <p id="auth-status" style="font-size: 14px; margin-top: 10px;"></p>
+        </div>
+
+        <div id="game-menu" class="panel" style="display: none;">
+            <h2 style="color: #ff4757;">🏃‍♂️ الركض اللانهائي</h2>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <button onclick="window.openShop()" class="action-btn" style="background: #9b59b6;">🛒 المتجر</button>
+                <button onclick="window.openChallenges()" class="action-btn" style="background: #f39c12;">📅 التحديات</button>
+            </div>
+
+            <p style="margin: 5px 0;">اختر شخصيتك والمستوى:</p>
+            <div class="character-select" id="char-selection-container">
+                </div>
+            
+            <select id="level-select">
+                </select>
+
+            <button onclick="window.startGame()" class="action-btn" style="background: #2ed573; font-size: 20px; margin-bottom: 10px;">▶️ ابدأ اللعب</button>
+            <button onclick="window.showLeaderboard()" class="action-btn">🏆 لوحة الصدارة العالمية</button>
+            <button id="btn-logout" class="action-btn" style="background: #ff4757; margin-top: 10px;">تسجيل الخروج 🚪</button>
+        </div>
+
+        <div id="shop-panel" class="panel" style="display: none;">
+            <h2>🛒 المتجر</h2>
+            <div id="shop-items" style="text-align: right; max-height: 250px; overflow-y: auto;"></div>
+            <button onclick="window.closeModals()" class="action-btn" style="margin-top: 15px;">العودة</button>
+        </div>
+
+        <div id="challenges-panel" class="panel" style="display: none;">
+            <h2>📅 تحدي اليوم</h2>
+            <p id="daily-mission-text" style="font-size: 16px; font-weight: bold;"></p>
+            <p>التقدم: <span id="daily-progress">0</span> / <span id="daily-target">0</span></p>
+            <button id="claim-reward-btn" onclick="window.claimDailyReward()" class="action-btn" style="background: #2ed573; display: none; margin-bottom: 10px;">🎁 استلام المكافأة (500 🪙)</button>
+            <button onclick="window.closeModals()" class="action-btn">العودة</button>
+        </div>
+
+        <div id="leaderboard-panel" class="panel" style="display: none;">
+            <h2 style="color: #ffd32a;">🏆 أفضل 5 لاعبين</h2>
+            <ul id="leaderboard-list">
+                <li>جاري التحميل...</li>
+            </ul>
+            <button onclick="window.closeModals()" class="action-btn" style="margin-top: 10px;">العودة</button>
+        </div>
+
+        <div id="game-container" style="display: none;">
+            <div id="hud">
+                <div>النقاط: <span id="score-display">0</span></div>
+                <div id="powerup-status"></div>
+            </div>
+            <canvas id="gameCanvas" width="320" height="400"></canvas>
+            
+            <div class="controls">
+                <button onmousedown="window.moveLeft()" ontouchstart="window.moveLeft()">⬅️</button>
+                <button onmousedown="window.jump()" ontouchstart="window.jump()">⬆️</button>
+                <button onmousedown="window.moveRight()" ontouchstart="window.moveRight()">➡️</button>
+            </div>
+        </div>
+
+        <div id="game-over" class="panel" style="display: none;">
+            <h2 style="color: #ff4757;">انتهت اللعبة! 💥</h2>
+            <p>النقاط التي حققتها: <span id="final-score" style="font-weight: bold;">0</span></p>
+            <p>العملات المجموعة: <span id="final-coins" style="color: #ffd32a; font-weight: bold;">0</span> 🪙</p>
+            <p id="save-status" style="font-size: 14px; margin-top: 10px;"></p>
+            <button onclick="window.resetToMenu()" class="action-btn" style="margin-top: 15px;">العودة للقائمة</button>
+        </div>
+
+    </div>
+
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
